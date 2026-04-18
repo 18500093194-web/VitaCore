@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800">
+  <defs>
+    <!-- Arrowheads -->
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2C3E50" />
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#E74C3C" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#27AE60" />
+    </marker>
+    <!-- Gradients -->
+    <linearGradient id="grad-frozen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EBF5FB" />
+      <stop offset="100%" stop-color="#D6EAF8" />
+    </linearGradient>
+    <linearGradient id="grad-active" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF9E7" />
+      <stop offset="100%" stop-color="#FDEBD0" />
+    </linearGradient>
+    <linearGradient id="grad-memory" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EAFAF1" />
+      <stop offset="100%" stop-color="#D5F5E3" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .zh { font-family: SimSun, 'Songti SC', serif; font-size: 14px; fill: #2C3E50; }
+    .en { font-family: 'Times New Roman', Times, serif; font-size: 14px; fill: #2C3E50; }
+    .math { font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic; font-size: 14px; fill: #2980B9; }
+    .math-sub { font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic; font-size: 10px; fill: #2980B9; }
+    .title { font-family: SimSun, 'Songti SC', serif; font-size: 20px; font-weight: bold; fill: #2C3E50; }
+    .subtitle { font-family: 'Times New Roman', Times, serif; font-size: 16px; font-weight: bold; fill: #34495E; }
+    
+    .box-frozen { fill: url(#grad-frozen); stroke: #3498DB; stroke-width: 2; rx: 8; ry: 8; }
+    .box-active { fill: url(#grad-active); stroke: #F39C12; stroke-width: 2; rx: 8; ry: 8; }
+    .box-memory { fill: url(#grad-memory); stroke: #27AE60; stroke-width: 2; rx: 8; ry: 8; }
+    .box-loss { fill: #FDEDEC; stroke: #E74C3C; stroke-width: 2; rx: 8; ry: 8; stroke-dasharray: 4 2; }
+    
+    .line-solid { stroke: #2C3E50; stroke-width: 1.5; fill: none; marker-end: url(#arrow-solid); }
+    .line-dashed { stroke: #E74C3C; stroke-width: 1.5; fill: none; stroke-dasharray: 5 5; marker-end: url(#arrow-dashed); }
+    .line-green { stroke: #27AE60; stroke-width: 2.0; fill: none; marker-end: url(#arrow-green); }
+    .line-link { stroke: #95A5A6; stroke-width: 1.5; fill: none; stroke-dasharray: 4 4; }
+  </style>
+
+  <!-- ================= Left Panel: Frozen Pre-trained LLM ================= -->
+  <rect x="30" y="40" width="320" height="720" fill="#F8F9FA" stroke="#BDC3C7" stroke-width="1.5" rx="10" />
+  <text x="190" y="80" text-anchor="middle" class="title">预训练大模型 (Frozen Backbone)</text>
+  <text x="190" y="105" text-anchor="middle" class="en">e.g., Qwen2.5-0.5B / LLaMA-3</text>
+
+  <!-- Input Stream -->
+  <rect x="70" y="140" width="240" height="50" class="box-frozen" />
+  <text x="190" y="165" text-anchor="middle" class="en">Continuous Text Stream <tspan class="math">X</tspan></text>
+  <text x="190" y="182" text-anchor="middle" class="zh">包含噪音与核心线索的长文本</text>
+
+  <path d="M 190 190 L 190 225" class="line-solid" />
+
+  <!-- Layer 1-14 -->
+  <rect x="70" y="230" width="240" height="50" class="box-frozen" />
+  <text x="190" y="255" text-anchor="middle" class="en">Transformer Layers 1 to <tspan class="math">l-1</tspan></text>
+  <text x="190" y="272" text-anchor="middle" class="zh">标准前向传播 (无梯度)</text>
+
+  <path d="M 190 280 L 190 315" class="line-solid" />
+
+  <!-- Target Layer (e.g., 15) -->
+  <rect x="70" y="320" width="240" height="60" class="box-frozen" stroke-width="3" stroke="#8E44AD" />
+  <text x="190" y="345" text-anchor="middle" class="en">Target Layer <tspan class="math">l</tspan> (e.g., Layer 15)</text>
+  <text x="190" y="365" text-anchor="middle" class="math">h<tspan class="math-sub" dy="4">t</tspan><tspan class="math-sub" dy="-8" dx="-5">l</tspan><tspan dy="4"> ∈ ℝ</tspan><tspan class="math-sub" dy="-5" dx="2">d</tspan></text>
+
+  <path d="M 190 380 L 190 415" class="line-solid" />
+
+  <!-- Remaining Layers -->
+  <rect x="70" y="420" width="240" height="50" class="box-frozen" />
+  <text x="190" y="445" text-anchor="middle" class="en">Remaining Layers</text>
+  <text x="190" y="462" text-anchor="middle" class="zh">标准前向传播</text>
+
+  <path d="M 190 470 L 190 505" class="line-solid" />
+
+  <!-- Next Token Output -->
+  <rect x="70" y="510" width="240" height="50" class="box-frozen" />
+  <text x="190" y="535" text-anchor="middle" class="en">Next-Token Prediction</text>
+  <text x="190" y="552" text-anchor="middle" class="math">P(x<tspan class="math-sub" dy="4">t+1</tspan><tspan dy="-4"> | x</tspan><tspan class="math-sub" dy="4">&lt;t</tspan><tspan dy="-4">)</tspan></text>
+
+  <!-- ================= Middle Panel: VitaCore Decision Head ================= -->
+  <rect x="380" y="40" width="320" height="720" fill="#FDEDEC" fill-opacity="0.2" stroke="#F1948A" stroke-width="1.5" rx="10" />
+  <text x="540" y="80" text-anchor="middle" class="title">VitaCore 决策头 (Trainable)</text>
+  <text x="540" y="105" text-anchor="middle" class="en">Active Meta-Cognition Wakeup</text>
+
+  <!-- Extract Hidden States Link -->
+  <path d="M 310 350 L 415 350" class="line-solid" />
+  <text x="365" y="340" text-anchor="middle" class="en">Extract</text>
+
+  <!-- MLP Head -->
+  <rect x="420" y="320" width="240" height="70" class="box-active" />
+  <text x="540" y="345" text-anchor="middle" class="en">Lightweight MLP Head</text>
+  <text x="540" y="370" text-anchor="middle" class="math">v<tspan class="math-sub" dy="4">t</tspan><tspan dy="-4"> = σ( W</tspan><tspan class="math-sub" dy="4">2</tspan><tspan dy="-4"> · GELU(W</tspan><tspan class="math-sub" dy="4">1</tspan><tspan dy="-4">h</tspan><tspan class="math-sub" dy="4">t</tspan><tspan class="math-sub" dy="-8" dx="-5">l</tspan><tspan dy="4">) )</tspan></text>
+
+  <path d="M 540 390 L 540 435" class="line-solid" />
+
+  <!-- V_t Output -->
+  <rect x="460" y="440" width="160" height="50" class="box-active" />
+  <text x="540" y="465" text-anchor="middle" class="en">Value Scalar <tspan class="math">v<tspan class="math-sub" dy="4">t</tspan><tspan dy="-4"> ∈ [0, 1]</tspan></tspan></text>
+  <text x="540" y="482" text-anchor="middle" class="zh">信息价值 / 留存时长打分</text>
+
+  <!-- Loss Optimization Box -->
+  <rect x="400" y="550" width="280" height="150" class="box-loss" />
+  <text x="540" y="580" text-anchor="middle" class="subtitle">Meta-Loss Optimization</text>
+  <text x="540" y="610" text-anchor="middle" class="math">L<tspan class="math-sub" dy="4">meta</tspan><tspan dy="-4"> = λ ∑ v</tspan><tspan class="math-sub" dy="4">t</tspan><tspan dy="-4"> + L</tspan><tspan class="math-sub" dy="4">contrastive</tspan></text>
+  <text x="540" y="640" text-anchor="middle" class="zh">- λ ∑ v<tspan class="math-sub" dy="4">t</tspan><tspan dy="-4">: 容量代价硬惩罚</tspan></text>
+  <text x="540" y="670" text-anchor="middle" class="zh">- L<tspan class="math-sub" dy="4">contrastive</tspan><tspan dy="-4">: 强制密码得分 &gt; 噪音</tspan></text>
+
+  <!-- Gradient Flow -->
+  <path d="M 540 540 L 540 495" class="line-dashed" />
+  <text x="590" y="525" class="zh" fill="#E74C3C">Gradient</text>
+
+  <!-- ================= Right Panel: RAG Ingestion Gateway ================= -->
+  <rect x="730" y="40" width="320" height="720" fill="#EAF2F8" stroke="#5DADE2" stroke-width="1.5" rx="10" />
+  <text x="890" y="80" text-anchor="middle" class="title">主动记忆决策网关 (RAG Gate)</text>
+  <text x="890" y="105" text-anchor="middle" class="en">On-the-fly Memory Ingestion</text>
+
+  <!-- V_t routed to Gate -->
+  <path d="M 625 465 L 760 465" class="line-green" />
+
+  <!-- Gateway Logic -->
+  <rect x="770" y="430" width="240" height="70" class="box-memory" />
+  <text x="890" y="455" text-anchor="middle" class="en">Threshold Gate</text>
+  <text x="890" y="480" text-anchor="middle" class="math">if max(v<tspan class="math-sub" dy="4">chunk</tspan><tspan dy="-4">) &gt; 0.5</tspan></text>
+
+  <!-- Discard Path -->
+  <path d="M 890 425 L 890 385" class="line-solid" />
+  <rect x="810" y="335" width="160" height="45" fill="#FADBD8" stroke="#E74C3C" stroke-width="2" rx="6" />
+  <text x="890" y="362" text-anchor="middle" class="en"> DISCARD (Noise)</text>
+
+  <!-- Store Path -->
+  <path d="M 890 505 L 890 545" class="line-green" />
+  <rect x="770" y="550" width="240" height="80" fill="#D5F5E3" stroke="#27AE60" stroke-width="2" rx="6" />
+  <text x="890" y="575" text-anchor="middle" class="en"> STORE (High Value)</text>
+  <text x="890" y="600" text-anchor="middle" class="zh">存入 ChromaDB 向量库</text>
+  <text x="890" y="620" text-anchor="middle" class="math">M = M ∪ {Chunk, v<tspan class="math-sub" dy="4">t</tspan><tspan dy="-4">}</tspan></text>
+
+</svg>
