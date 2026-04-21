@@ -159,9 +159,9 @@ If these questions have affirmative answers — AGI has one less stumbling block
 - 决策准确率 / Decision Accuracy: 84% 
 - ECE（置信度校准误差）/ ECE: **0.072** 
  
-> 在 7B 模型上验证，若 ECE 能降到 0.05 以下——这才是真正能发顶会的东西。 
+> 在 7B 模型上验证，若 ECE 能降到 0.05 以下——这有可能是一个真正能发顶会的东西。 
 > 
-> Validate on 7B model — if ECE drops below 0.05, this belongs in a top-tier conference. 
+> Validate on 7B model — if ECE drops below 0.05, this maybe belongs in a top-tier conference. 
  
 --- 
  
